@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Finance Tracker — Dashboard</title>
+  <link rel="stylesheet" href="./styles/output.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="premium-navbar">
+    <div class="container mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <!-- Logo Section - Always on the left -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-violet-400 to-purple-400 shadow-md">
+            <i data-feather="trending-up" class="w-6 h-6 text-white transform -rotate-12"></i>
+          </div>
+          <h1 class="premium-logo">CoinFlow</h1>
+        </div>
+
+        <!-- Navigation - Right side on desktop -->
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="/" class="premium-button-primary justify-center">
+            <i data-feather="home" class="icon"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="/transactions" class="premium-button-secondary justify-center">
+            <i data-feather="credit-card" class="icon"></i>
+            <span>Transactions</span>
+          </a>
+          <a href="/budgets" class="premium-button-secondary justify-center">
+            <i data-feather="pie-chart" class="icon"></i>
+            <span>Budgets</span>
+          </a>
+          <a href="/add-transaction" class="premium-button-secondary justify-center">
+            <i data-feather="plus-circle" class="icon"></i>
+            <span>Add Transaction</span>
+          </a>
+        </div>
+
+        <!-- Hamburger Button - Only on mobile -->
+        <button id="menuBtn" class="lg:hidden p-2 rounded-lg hover:bg-violet-50 transition-colors">
+          <i data-feather="menu" class="w-6 h-6 text-violet-600"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu - Slides down on mobile only -->
+      <div id="mobileMenu" class="lg:hidden mt-4 border-t border-gray-100 pt-4">
+        <div class="flex flex-col gap-2">
+          <a href="/" class="premium-button-primary w-full justify-center">
+            <i data-feather="home" class="icon"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="/transactions" class="premium-button-secondary w-full justify-center">
+            <i data-feather="credit-card" class="icon"></i>
+            <span>Transactions</span>
+          </a>
+          <a href="/budgets" class="premium-button-secondary w-full justify-center">
+            <i data-feather="pie-chart" class="icon"></i>
+            <span>Budgets</span>
+          </a>
+          <a href="/add-transaction" class="premium-button-secondary w-full justify-center">
+            <i data-feather="plus-circle" class="icon"></i>
+            <span>Add Transaction</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <script type="module" src="./js/navigation.js"></script>
+
+  <!-- Main -->
+  <main class="container mx-auto px-6 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Left: Pie -->
+      <section class="premium-card">
+        <div class="premium-section-title">
+          <i data-feather="pie-chart" class="premium-icon"></i>
+          <h2>Expenses by Category</h2>
+        </div>
+        <canvas id="categoryChart" height="220"></canvas>
+      </section>
+
+      <!-- Middle: Monthly bar -->
+      <section class="premium-card">
+        <div class="premium-section-title">
+          <i data-feather="bar-chart-2" class="premium-icon"></i>
+          <h2>Monthly Expense Trend</h2>
+        </div>
+        <canvas id="monthlyBar" height="220"></canvas>
+      </section>
+
+      <!-- Right: Budget progress -->
+      <aside class="premium-card">
+        <div class="flex items-center justify-between mb-6">
+          <div class="premium-section-title !mb-0">
+            <i data-feather="target" class="premium-icon"></i>
+            <h2>Budgets</h2>
+          </div>
+          <a href="/budgets" class="premium-link">
+            <span>Manage</span>
+            <i data-feather="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+        <div id="budgetCards" class="space-y-4">
+          <!-- JS will populate progress cards -->
+        </div>
+      </aside>
+    </div>
+
+    <!-- Small recent transactions list -->
+    <div class="premium-card mt-8">
+      <div class="flex justify-between items-center mb-6">
+        <div class="premium-section-title !mb-0">
+          <i data-feather="clock" class="premium-icon"></i>
+          <h2>Recent Transactions</h2>
+        </div>
+        <a href="/transactions" class="premium-link">
+          <span>See all</span>
+          <i data-feather="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+      <ul id="recentTransactions" class="divide-y divide-gray-100">
+        <!-- JS will populate -->
+      </ul>
+    </div>
+  </main>
+
+  <script type="module" src="./js/charts.js"></script>
+  <script>
+    // Initialize Feather icons
+    document.addEventListener('DOMContentLoaded', () => {
+      feather.replace();
+    });
+  </script>
+</body>
+</html>

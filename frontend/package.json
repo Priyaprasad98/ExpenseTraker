@@ -1,0 +1,15 @@
+{
+  "name": "expense-tracker-frontend",
+  "version": "1.0.0",
+  "description": "Expense Tracker Frontend",
+  "scripts": {
+    "dev": "tailwindcss -i ./styles/input.css -o ./styles/output.css --watch",
+    "build": "tailwindcss -i ./styles/input.css -o ./styles/output.css --minify"
+  },
+  "dependencies": {
+    "feather-icons": "^4.29.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.3.3"
+  }
+}
